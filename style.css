@@ -1,0 +1,138 @@
+/* Farby si definujeme raz na začiatku, a potom ich používame všade */
+:root {
+  --pink: #ff4d8d;
+  --orange: #ff9a3c;
+  --yellow: #ffd93d;
+  --green: #2ecc9a;
+  --blue: #3ea6ff;
+  --purple: #8b5cf6;
+  --dark: #2d1b4e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--dark);
+  line-height: 1.7;
+  /* farebný prechod na pozadí */
+  background: linear-gradient(135deg, #fff1f7, #fff7e0, #e8f7ff);
+  background-attachment: fixed;
+}
+
+/* Horná veľká časť */
+.hero {
+  text-align: center;
+  padding: 80px 20px 70px;
+  color: white;
+  background: linear-gradient(120deg, var(--pink), var(--orange), var(--purple));
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+.hello {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  font-weight: 800;
+  margin: 5px 0 10px;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+/* Hlavný obsah */
+main {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+  border-left: 10px solid var(--pink);
+}
+
+/* Každá karta má inú farbu pásika */
+.card:nth-child(2) { border-left-color: var(--orange); }
+.card:nth-child(3) { border-left-color: var(--green); }
+.card:nth-child(4) { border-left-color: var(--blue); }
+.card:nth-child(5) { border-left-color: var(--purple); }
+
+.card h2 {
+  margin-top: 0;
+}
+
+/* Farebné štítky */
+.chips {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  background: var(--yellow);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.chips li:nth-child(3n+2) { background: #b8f0dc; }
+.chips li:nth-child(3n)   { background: #ffc2dc; }
+
+.plain {
+  padding-left: 20px;
+}
+
+/* Tlačidlá */
+.button {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 999px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.button:hover {
+  transform: scale(1.08) rotate(-2deg);
+  background: var(--pink);
+}
+
+.hero .button {
+  background: white;
+  color: var(--pink);
+}
+
+.hero .button:hover {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px 50px;
+}
